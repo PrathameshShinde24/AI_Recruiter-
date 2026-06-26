@@ -153,6 +153,41 @@ URL into `submission_metadata.yaml`.
 
 ---
 
+## Evaluation & explainability
+
+The JD names *"designing evaluation frameworks for ranking systems — NDCG, MRR,
+MAP"* as a must-have, so the repo can **measure** a ranking, not just produce one.
+
+```bash
+python evaluate.py     # metrics on a labelled benchmark + component ablation
+```
+
+[`evaluation.py`](src/redrob_ranker/evaluation.py) implements NDCG@k, MAP, P@k,
+MRR and the **exact official composite** (`0.50·NDCG@10 + 0.30·NDCG@50 +
+0.15·MAP + 0.05·P@10`). Because the real ground truth is hidden, `evaluate.py`
+scores the ranker on a *controlled* synthetic benchmark
+([`benchmark.py`](src/redrob_ranker/benchmark.py)) spanning tiers 0–4 — a
+design-validation harness, **not** a claim about the hidden leaderboard. It also
+runs a **component ablation** (zero each weight, measure the composite drop),
+which shows `role_fit` is the load-bearing signal — removing it lets
+keyword-stuffers-with-trusted-skills leak upward. Current run: composite ≈ 0.999,
+**0 traps in the top-10**.
+
+Explain any single ranking decision (every number traces to the profile):
+
+```bash
+python explain.py --candidates ./sample_input.jsonl --candidate CAND_0012345
+python explain.py --candidates ./sample_input.jsonl --top 5
+```
+
+## Reproduce via Docker (alternative to the hosted sandbox)
+
+```bash
+docker build -t redrob-ranker .
+docker run --rm -v "$PWD:/data" redrob-ranker \
+    python rank.py --candidates /data/candidates.jsonl --out /data/submission.csv
+```
+
 ## Compute compliance
 
 | Constraint | Limit | This system |
@@ -168,8 +203,11 @@ URL into `submission_metadata.yaml`.
 
 ```
 rank.py                     # single-command entrypoint
+evaluate.py                 # metrics + component ablation on a labelled benchmark
+explain.py                  # per-candidate score decomposition (CLI)
 precompute_embeddings.py    # optional offline dense-embedding step
 app.py                      # Streamlit sandbox demo
+Dockerfile                  # self-contained CPU reproduction image
 sample_input.jsonl          # 80-candidate demo sample
 submission_metadata.yaml    # portal metadata mirror
 src/redrob_ranker/
@@ -184,7 +222,9 @@ src/redrob_ranker/
   reasoning.py   # grounded, rank-consistent reasoning strings
   pipeline.py    # end-to-end orchestration
   loading.py     # JSONL streaming + CSV writing
-tests/           # trap-avoidance, honeypot, format/validator tests
+  evaluation.py  # NDCG@k / MAP / P@k / official composite metrics
+  benchmark.py   # labelled synthetic benchmark (controlled ground truth)
+tests/           # trap-avoidance, honeypot, metrics, format/validator tests
 ```
 
 ## Tests
