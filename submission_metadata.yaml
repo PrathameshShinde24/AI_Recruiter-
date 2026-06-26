@@ -21,7 +21,7 @@ team_members:
 # ============================================================================
 github_repo: "https://github.com/PrathameshShinde24/AI_Recruiter-"
 
-sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+sandbox_link: "https://airecruiter24-7.streamlit.app/"
 # A Streamlit app (app.py) is included; deploy it to Streamlit Cloud or
 # HuggingFace Spaces and paste the URL here.
 
