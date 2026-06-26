@@ -1,0 +1,10 @@
+# Core ranking pipeline -- everything rank.py needs (offline ranking step).
+numpy>=1.24
+scikit-learn>=1.3
+PyYAML>=6.0
+
+# --- Optional extras (NOT needed to reproduce submission.csv) ---
+# Dense embedding pre-computation (precompute_embeddings.py):
+#   pip install sentence-transformers>=2.2
+# Hosted sandbox demo (app.py):
+#   pip install streamlit>=1.30

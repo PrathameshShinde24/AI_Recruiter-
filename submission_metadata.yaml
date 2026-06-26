@@ -1,0 +1,84 @@
+# Redrob Hackathon — Submission Metadata
+# Fill in the team-identity placeholders before submitting via the portal.
+
+# ============================================================================
+# Team identity   (<-- EDIT THESE)
+# ============================================================================
+team_name: "Coders24"
+
+primary_contact:
+  name: "Prathamesh Shinde"
+  email: "prathamesh.shinde24@sanjivani.edu.in"
+  phone: "+91-9665688400"
+
+team_members:
+  - name: "Prathamesh Shinde"
+    email: "prathamesh.shinde24@sanjivani.edu.in"
+    role: "ML Engineer"
+
+# ============================================================================
+# Code and reproducibility
+# ============================================================================
+github_repo: "https://github.com/PrathameshShinde24/AI_Recruiter-"
+
+sandbox_link: "https://huggingface.co/spaces/YOUR_USERNAME/redrob-ranker"
+# A Streamlit app (app.py) is included; deploy it to Streamlit Cloud or
+# HuggingFace Spaces and paste the URL here.
+
+reproduce_command: "python rank.py --candidates ./candidates.jsonl --out ./submission.csv"
+
+# ============================================================================
+# Compute environment
+# ============================================================================
+compute:
+  platform: "Local Windows 11 machine"
+  cpu_cores: 8
+  ram_gb: 16
+  python_version: "3.13.5"
+  os: "Windows 11"
+  uses_gpu_for_inference: false        # ranking step is CPU-only
+  has_network_during_ranking: false    # ranking step makes no network calls
+  pre_computation_required: false      # default backend (TF-IDF) needs no precompute
+  pre_computation_time_minutes: 0      # dense embeddings are optional, not required
+
+# ============================================================================
+# AI tools declaration  (transparency only — not penalized)
+# ============================================================================
+ai_tools_used:
+  - "Claude"
+ai_usage_summary: |
+  Used Claude (Claude Code) as a pair-programming and code-review assistant
+  while designing the scoring architecture and implementing the pipeline.
+  All design decisions, scoring weights, trap-handling logic and thresholds
+  were chosen and validated by the team against the released dataset. No
+  candidate data was sent to any hosted LLM, and the ranking step itself makes
+  no LLM/API calls of any kind.
+
+# ============================================================================
+# Approach summary
+# ============================================================================
+methodology_summary: |
+  Transparent composite ranker that reasons about what the JD *means*, not just
+  the keywords it contains. Eight additive fit components (role alignment,
+  career-evidence of building ranking/search/recsys, trust-weighted skills,
+  semantic similarity, experience band, location, nice-to-haves, education) are
+  combined, reduced by JD-derived penalties (services-only, pure-research,
+  LangChain-wrapper, title-chaser, CV/speech-only), then multiplied by a bounded
+  behavioral-availability factor (recency, recruiter-response rate, notice
+  period). A consistency detector quarantines impossible "honeypot" profiles.
+  The decisive anti-keyword-stuffer signal is role/career evidence: a candidate
+  whose career is non-technical scores near zero regardless of listed AI skills,
+  and skill credit is gated by endorsements, usage duration and verified
+  assessment scores. Semantic relevance uses precomputed embeddings when present
+  and an offline TF-IDF backend otherwise. Runs in ~100s for 100K candidates on
+  CPU with no network.
+
+# ============================================================================
+# Declarations
+# ============================================================================
+declarations:
+  read_submission_spec: true
+  code_is_original_work: true
+  no_collusion: true
+  honeypot_check_done: true
+  reproduction_tested: true
