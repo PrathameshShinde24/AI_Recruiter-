@@ -3,8 +3,11 @@ numpy>=1.24
 scikit-learn>=1.3
 PyYAML>=6.0
 
-# --- Optional extras (NOT needed to reproduce submission.csv) ---
+# Hosted sandbox demo (app.py) -- required so the Streamlit sandbox deploys.
+# rank.py itself does NOT import these.
+streamlit>=1.30
+pandas>=2.0
+
+# --- Optional extra (NOT needed to reproduce submission.csv) ---
 # Dense embedding pre-computation (precompute_embeddings.py):
 #   pip install sentence-transformers>=2.2
-# Hosted sandbox demo (app.py):
-#   pip install streamlit>=1.30
